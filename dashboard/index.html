@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudPanel - Microservices Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>CloudPanel</h2>
+        <p class="subtitle">MICROSERVICES</p>
+
+        <a class="active" href="#">Dashboard</a>
+        <a href="#services">Services</a>
+        <a href="#deployment">Deployments</a>
+        <a href="#monitoring">Monitoring</a>
+    </div>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Microservices Dashboard</h1>
+                <p>Manage and monitor your application</p>
+            </div>
+            <div>
+                <span class="status">● System Online</span>
+                <p id="current-time"></p>
+            </div>
+        </header>
+
+        <section class="stats">
+            <div class="card">
+                <p>Total Services</p>
+                <h2>2</h2>
+                <small>Registered services</small>
+            </div>
+
+            <div class="card">
+                <p>Running Services</p>
+                <h2 id="running-count">2</h2>
+                <small>Currently active</small>
+            </div>
+
+            <div class="card">
+                <p>Docker Images</p>
+                <h2>2</h2>
+                <small>Images created and pushed to AWS ECR</small>
+            </div>
+
+            <div class="card">
+                <p>Platform</p>
+                <h2>Minikube</h2>
+                <small>Kubernetes platform</small>
+            </div>
+        </section>
+
+        <section id="services">
+            <h2>Microservices</h2>
+
+            <div class="services">
+
+                <div class="service-card">
+                    <h3>📦 Product Service</h3>
+                    <p>Handles product information and requests.</p>
+                    <span class="running" id="product-status">
+                        ● Checking...
+                    </span>
+                    <p>Docker Image: product-service:1.0</p>
+                    <p>Kubernetes Pods: 2</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>👥 User Service</h3>
+                    <p>Handles user information and requests.</p>
+                    <span class="running" id="user-status">
+                        ● Checking...
+                    </span>
+                    <p>Docker Image: user-service:1.0</p>
+                    <p>Kubernetes Pods: 2</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="deployment" class="panel">
+            <h2>🚀 Deployment Overview</h2>
+            <p>Containerization: Docker</p>
+            <p>Image Registry: AWS Elastic Container Registry (ECR)</p>
+            <p>Orchestration: Kubernetes</p>
+            <p>Kubernetes Cluster: Minikube</p>
+            <p>Product Deployment: 2 Replicas</p>
+            <p>User Deployment: 2 Replicas</p>
+            <p>Cluster Status: Running</p>
+        </section>
+
+        <section id="monitoring" class="panel">
+            <h2>📊 System Monitoring</h2>
+
+            <div class="monitoring-info">
+                <div>
+                    <p>Product Service</p>
+                    <h3 id="product-monitor">Checking...</h3>
+                </div>
+
+                <div>
+                    <p>User Service</p>
+                    <h3 id="user-monitor">Checking...</h3>
+                </div>
+            </div>
+
+            <h3>Service Availability History</h3>
+
+            <canvas id="serviceChart"></canvas>
+        </section>
+
+        <footer>
+            Containerized Microservices Deployment
+            <br>
+            Docker | AWS ECR | Kubernetes (Minikube)
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
